@@ -31,6 +31,22 @@ public class Main {
 
         System.out.println("Du valde alternativ " + choice);
 
+        Character player;
+
+        switch (choice) {
+            case "1":
+                player = new Sara();
+                break;
+            case "2":
+                player = new Joelle();
+                break;
+            case "3":
+                player = new Nali();
+                break;
+            default:
+                throw new IllegalStateException("Ogiltigt val");
+        }
+
         scanner.close();
     }
 }
