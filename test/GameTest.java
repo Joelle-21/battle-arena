@@ -24,4 +24,20 @@ public class GameTest {
 
         assertTrue(game.isGameOver());
     }
+
+    // NY KOD START
+
+    @Test
+    public void testPlayerWins() {
+        Character player = new Sara();
+        Character computer = new Nali();
+
+        Game game = new Game(player, computer);
+
+        computer.takeDamage(1000);
+
+        assertTrue(game.hasPlayerWon());
+    }
+
+    // NY KOD SLUT
 }
