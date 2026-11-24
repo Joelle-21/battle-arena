@@ -1,5 +1,4 @@
 import java.util.Scanner;
-import java.util.Random;
 
 public class Main {
 
@@ -47,16 +46,11 @@ public class Main {
                 throw new IllegalStateException("Ogiltigt val");
         }
 
-        Random random = new Random();
 
-        Character[] characters = {
-                new Sara(),
-                new Joelle(),
-                new Nali()
-        };
 
-        Character computer =
-                characters[random.nextInt(characters.length)];
+        Character computer = Game.randomCharacter();
+
+
 
         Game game = new Game(player, computer);
 
@@ -88,22 +82,16 @@ public class Main {
             }
         }
 
-
-
         if (game.hasPlayerWon()) {
             System.out.println("Grattis, du vann!");
         } else {
             System.out.println("Du förlorade!");
         }
 
-
-
         String result = playerName
                 + " spelade som " + player.getName()
                 + " mot " + computer.getName()
                 + " - " + (game.hasPlayerWon() ? "Vinst" : "Förlust");
-
-
 
         Client.sendResult(result);
 
