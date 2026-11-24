@@ -1,4 +1,4 @@
-
+// Parprogrammering Joelle & Sara
 public class Game {
 
     private Character player;
