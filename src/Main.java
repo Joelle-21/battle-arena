@@ -1,5 +1,5 @@
-
 import java.util.Scanner;
+import java.util.Random;
 
 public class Main {
 
@@ -46,6 +46,55 @@ public class Main {
             default:
                 throw new IllegalStateException("Ogiltigt val");
         }
+
+
+        Random random = new Random();
+
+        Character[] characters = {
+                new Sara(),
+                new Joelle(),
+                new Nali()
+        };
+
+        Character computer =
+                characters[random.nextInt(characters.length)];
+
+        Game game = new Game(player, computer);
+
+        System.out.println("Du spelar som " + player.getName());
+        System.out.println("Din motståndare är " + computer.getName());
+        System.out.println("Striden börjar!");
+
+        game.showHp();
+
+        while (!game.isGameOver()) {
+
+            System.out.println("Välj handling:");
+            System.out.println("1. Attack");
+            System.out.println("2. Specialförmåga");
+
+            String actionChoice = scanner.nextLine();
+
+            if (actionChoice.equals("1")) {
+                game.playerTurn(Action.ATTACK);
+            } else if (actionChoice.equals("2")) {
+                game.playerTurn(Action.SPECIAL_ABILITY);
+            } else {
+                System.out.println("Ogiltigt val. Försök igen.");
+                continue;
+            }
+
+            if (!game.isGameOver()) {
+                game.computerTurn();
+            }
+        }
+
+        if (player.isAlive()) {
+            System.out.println("Grattis, du vann!");
+        } else {
+            System.out.println("Du förlorade!");
+        }
+
 
         scanner.close();
     }
