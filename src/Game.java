@@ -1,8 +1,14 @@
 
+import java.util.Random; // NY KOD
+
 public class Game {
 
     private Character player;
     private Character computer;
+
+    // NY KOD START
+    private Random random = new Random();
+    // NY KOD SLUT
 
     public Game(Character player, Character computer) {
         this.player = player;
@@ -62,4 +68,44 @@ public class Game {
         System.out.println("Spelaren har " + player.getHp() + " HP.");
         System.out.println("Datorn har " + computer.getHp() + " HP.");
     }
+
+    // NY KOD START
+
+    public void playerTurn(Action action) {
+        if (isGameOver()) {
+            return;
+        }
+
+        switch (action) {
+            case ATTACK:
+                playerAttack();
+                break;
+
+            case SPECIAL_ABILITY:
+                playerSpecialAbility();
+                break;
+        }
+    }
+
+    public void computerTurn() {
+        if (isGameOver()) {
+            return;
+        }
+
+        Action[] actions = Action.values();
+        Action action = actions[random.nextInt(actions.length)];
+
+        switch (action) {
+            case ATTACK:
+                computerAttack();
+                break;
+
+            case SPECIAL_ABILITY:
+                computerSpecialAbility();
+                break;
+        }
+    }
+
+    // NY KOD SLUT
 }
+
