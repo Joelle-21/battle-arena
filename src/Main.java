@@ -88,23 +88,28 @@ public class Main {
             }
         }
 
-        if (player.isAlive()) {
+
+
+        if (game.hasPlayerWon()) {
             System.out.println("Grattis, du vann!");
         } else {
             System.out.println("Du förlorade!");
         }
 
 
+
         String result = playerName
                 + " spelade som " + player.getName()
                 + " mot " + computer.getName()
-                + " - " + (player.isAlive() ? "Vinst" : "Förlust");
+                + " - " + (game.hasPlayerWon() ? "Vinst" : "Förlust");
+
+
 
         Client.sendResult(result);
 
         System.out.println("Vill du visa matchhistoriken? (ja/nej)");
 
-        String historyChoice = scanner.nextLine(). trim() ;
+        String historyChoice = scanner.nextLine().trim();
 
         if (historyChoice.equalsIgnoreCase("ja")) {
             MatchHistory.showHistory();
