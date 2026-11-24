@@ -1,15 +1,13 @@
 // Parprogrammering Joelle & Sara
 
-import java.util.Random; // NY KOD
+import java.util.Random;
 
 public class Game {
 
     private Character player;
     private Character computer;
 
-    // NY KOD START
     private Random random = new Random();
-    // NY KOD SLUT
 
     public Game(Character player, Character computer) {
         this.player = player;
@@ -70,8 +68,6 @@ public class Game {
         System.out.println("Datorn har " + computer.getHp() + " HP.");
     }
 
-    // NY KOD START
-
     public void playerTurn(Action action) {
         if (isGameOver()) {
             return;
@@ -107,6 +103,9 @@ public class Game {
         }
     }
 
-    // NY KOD SLUT
-}
 
+    public boolean hasPlayerWon() {
+        return player.isAlive() && !computer.isAlive();
+    }
+
+}
