@@ -94,7 +94,6 @@ public class Main {
             System.out.println("Du förlorade!");
         }
 
-        // NY KOD START
 
         String result = playerName
                 + " spelade som " + player.getName()
@@ -103,7 +102,13 @@ public class Main {
 
         Client.sendResult(result);
 
-        // NY KOD SLUT
+        System.out.println("Vill du visa matchhistoriken? (ja/nej)");
+
+        String historyChoice = scanner.nextLine();
+
+        if (historyChoice.equalsIgnoreCase("ja")) {
+            MatchHistory.showHistory();
+        }
 
         scanner.close();
     }
