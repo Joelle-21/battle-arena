@@ -47,7 +47,6 @@ public class Main {
                 throw new IllegalStateException("Ogiltigt val");
         }
 
-
         Random random = new Random();
 
         Character[] characters = {
@@ -95,6 +94,16 @@ public class Main {
             System.out.println("Du förlorade!");
         }
 
+        // NY KOD START
+
+        String result = playerName
+                + " spelade som " + player.getName()
+                + " mot " + computer.getName()
+                + " - " + (player.isAlive() ? "Vinst" : "Förlust");
+
+        Client.sendResult(result);
+
+        // NY KOD SLUT
 
         scanner.close();
     }
