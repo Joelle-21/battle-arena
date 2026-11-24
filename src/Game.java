@@ -1,3 +1,4 @@
+// Parprogrammering Joelle & Sara
 
 import java.util.Random; // NY KOD
 
