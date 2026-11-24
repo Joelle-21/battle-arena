@@ -5,7 +5,7 @@ public class Client {
 
     public static void sendResult(String result) {
 
-        try (Socket socket = new Socket("localhost", 5000);
+        try (Socket socket = new Socket("localhost", 5050);
              PrintWriter writer = new PrintWriter(
                      socket.getOutputStream(), true)) {
 

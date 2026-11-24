@@ -5,7 +5,7 @@ import java.nio.file.*;
 public class Server {
 
     public static void main(String[] args) {
-        try (ServerSocket server = new ServerSocket(5000)) {
+        try (ServerSocket server = new ServerSocket(5050)) {
 
             System.out.println("Servern har startat!");
 
