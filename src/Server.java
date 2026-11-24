@@ -25,6 +25,11 @@ public class Server {
              BufferedReader reader = new BufferedReader(
                      new InputStreamReader(socket.getInputStream()))) {
 
+
+            PrintWriter writer = new PrintWriter(
+                    socket.getOutputStream(), true);
+
+
             String result = reader.readLine();
 
             if (result != null) {
@@ -36,6 +41,10 @@ public class Server {
                 );
 
                 System.out.println("Matchresultat sparat!");
+
+
+                writer.println("OK");
+
             }
 
         } catch (IOException e) {

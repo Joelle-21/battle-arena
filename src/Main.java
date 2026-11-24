@@ -104,7 +104,7 @@ public class Main {
 
         System.out.println("Vill du visa matchhistoriken? (ja/nej)");
 
-        String historyChoice = scanner.nextLine();
+        String historyChoice = scanner.nextLine(). trim() ;
 
         if (historyChoice.equalsIgnoreCase("ja")) {
             MatchHistory.showHistory();
