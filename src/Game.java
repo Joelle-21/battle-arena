@@ -14,6 +14,22 @@ public class Game {
         this.computer = computer;
     }
 
+    // NY KOD START
+
+    public static Character randomCharacter() {
+        Random random = new Random();
+
+        Character[] characters = {
+                new Sara(),
+                new Joelle(),
+                new Nali()
+        };
+
+        return characters[random.nextInt(characters.length)];
+    }
+
+    // NY KOD SLUT
+
     public boolean isGameOver() {
         return player.getHp() == 0 || computer.getHp() == 0;
     }
@@ -103,9 +119,7 @@ public class Game {
         }
     }
 
-
     public boolean hasPlayerWon() {
         return player.isAlive() && !computer.isAlive();
     }
-
 }
