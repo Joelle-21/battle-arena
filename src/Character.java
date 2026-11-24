@@ -1,7 +1,7 @@
 
 import java.util.Random;
 
-public abstract class Character {
+public abstract class Character implements SpecialAbility {
 
     private String name;
     private int hp;
